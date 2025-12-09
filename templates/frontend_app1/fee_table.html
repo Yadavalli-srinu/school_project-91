@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+      *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+     font-family: Arial, sans-serif;
+    background-image: url("https://media.istockphoto.com/id/496619345/vector/elementaryclassroom.jpg?s=612x612&w=0&k=20&c=zY5FdetDLmqhUJh8Y9EMNNKjowE5RWd2rGldURYUAVU=");
+    height: 100vh;
+    width: 100vw;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 70px;
+}
+
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+
+table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+table th {
+    background: #4a90e2;
+    color: white;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 16px;
+}
+
+
+table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 15px;
+    color: #333;
+}
+
+
+
+
+table tr:hover {
+    background-color: #eef4ff;
+    transition: 0.2s;
+}
+.btnedit {
+    width: 250px;
+    margin: 25px auto;
+    padding: 10px 0;
+    background: green;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.btndel {
+    width: 250px;
+    margin: 25px auto;
+    padding: 10px 0;
+    background: red;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+
+
+
+.btn {
+    display: block;
+    width: 150px;
+    margin: 25px auto;
+    padding: 10px 0;
+    background: #4a90e2;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    background: #3c7ac4;
+}
+h2{
+  text-align: center;
+  font-family: sans-serif;
+  font-weight: 600;
+  background-color: #3c7ac4;
+  border-radius: 10px;
+ 
+}
+     </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold" href="#">
+      School Panel
+    </a>
+
+    <!-- Mobile menu button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Items -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+         
+         <li class="nav-item">
+          <a class="nav-link" href="{% url 'openingtable' %}">Home</a>
+        </li>
+
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'stafftable' %}">Staff</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'studenttable' %}">Students</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'feetable' %}">Fees</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+    <h1>Fee_Table</h1>
+    <table >
+        <tr>
+            <th>Student_name</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>payment_date</th>
+            <th>Edit</th>
+            <th>Del</th>
+            
+        </tr>
+        {% for fee in data %}
+        <tr>
+            <td>{{ fee.student_name }}</td>
+            <td>{{ fee.amount }}</td>
+            <td>{{ fee.status }}</td>
+            <td>{{ fee.payment_date }}</td>
+            <td><a href="{% url 'updatefee' fee.id%}" class="btnedit">Edit</a></td>
+            <td><a href="{% url 'deletefee' fee.id %}" class="btndel">Del</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'addfee' %}" class="btn">Open_Form</a>
+<h2>{{b}}</h2>
+</body>
+</html>
